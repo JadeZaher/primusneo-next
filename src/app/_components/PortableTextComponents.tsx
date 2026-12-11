@@ -1,7 +1,6 @@
 import type { PortableTextComponents } from '@portabletext/react';
-import Link from 'next/link';
+import { SafeLink } from '@/app/_components/SafeLink';
 import { urlFor } from '@/lib/sanity/image';
-import { safePortableHref } from '@/lib/safe-href';
 
 const LINK_CLASS_NAME =
   'text-paper underline decoration-white/30 underline-offset-4 hover:text-accent hover:decoration-accent';
@@ -31,36 +30,11 @@ export const portableTextComponents: PortableTextComponents = {
   marks: {
     strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
     em: ({ children }) => <em className="italic">{children}</em>,
-    link: ({ children, value }) => {
-      const safeHref = safePortableHref(value?.href);
-      if (!safeHref) {
-        return <span>{children}</span>;
-      }
-      if (safeHref.startsWith('/')) {
-        return (
-          <Link href={safeHref} className={LINK_CLASS_NAME}>
-            {children}
-          </Link>
-        );
-      }
-      if (safeHref.startsWith('mailto:')) {
-        return (
-          <a href={safeHref} className={LINK_CLASS_NAME}>
-            {children}
-          </a>
-        );
-      }
-      return (
-        <a
-          href={safeHref}
-          className={LINK_CLASS_NAME}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {children}
-        </a>
-      );
-    },
+    link: ({ children, value }) => (
+      <SafeLink href={value?.href} className={LINK_CLASS_NAME}>
+        {children}
+      </SafeLink>
+    ),
   },
   types: {
     image: ({ value }) => {
