@@ -46,10 +46,11 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
   errorFormatter({ shape, error }) {
+    const { stack: _stack, ...safeData } = shape.data;
     return {
       ...shape,
       data: {
-        ...shape.data,
+        ...safeData,
         zodError:
           error.cause instanceof ZodError ? error.cause.flatten() : null,
       },

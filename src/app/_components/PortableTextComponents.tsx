@@ -1,16 +1,10 @@
 import type { PortableTextComponents } from '@portabletext/react';
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import Link from 'next/link';
 import { urlFor } from '@/lib/sanity/image';
+import { safePortableHref } from '@/lib/safe-href';
 
-interface SanityImage extends SanityImageSource {
-  alt?: string;
-  caption?: string;
-}
-
-interface MarkDef {
-  _type: string;
-  href?: string;
-}
+const LINK_CLASS_NAME =
+  'text-paper underline decoration-white/30 underline-offset-4 hover:text-accent hover:decoration-accent';
 
 export const portableTextComponents: PortableTextComponents = {
   block: {
@@ -37,16 +31,36 @@ export const portableTextComponents: PortableTextComponents = {
   marks: {
     strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
     em: ({ children }) => <em className="italic">{children}</em>,
-    link: ({ children, value }) => (
-      <a 
-        href={value?.href} 
-        className="text-primary hover:underline"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {children}
-      </a>
-    ),
+    link: ({ children, value }) => {
+      const safeHref = safePortableHref(value?.href);
+      if (!safeHref) {
+        return <span>{children}</span>;
+      }
+      if (safeHref.startsWith('/')) {
+        return (
+          <Link href={safeHref} className={LINK_CLASS_NAME}>
+            {children}
+          </Link>
+        );
+      }
+      if (safeHref.startsWith('mailto:')) {
+        return (
+          <a href={safeHref} className={LINK_CLASS_NAME}>
+            {children}
+          </a>
+        );
+      }
+      return (
+        <a
+          href={safeHref}
+          className={LINK_CLASS_NAME}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      );
+    },
   },
   types: {
     image: ({ value }) => {
