@@ -7,7 +7,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs } from "@/app/_components/Crumbs";
 import { JsonLd } from "@/app/_components/JsonLd";
+import { SafeLink } from "@/app/_components/SafeLink";
 import { articleNode, breadcrumbList, graph } from "@/lib/jsonld";
+import { safePortableHref } from "@/lib/safe-href";
 
 const options = { next: { revalidate: 30 } };
 
@@ -53,6 +55,7 @@ export default async function NewsItemPage({
   
   if (!newsItem) notFound();
 
+  const safeSourceUrl = safePortableHref(newsItem.sourceUrl);
   const path = `/news/${newsItem.slug.current}`;
   const articleJsonLd = graph(
     articleNode({
@@ -60,8 +63,8 @@ export default async function NewsItemPage({
       description: newsItem.excerpt ?? newsItem.title,
       path,
       datePublished: newsItem.publishedAt,
-      citations: newsItem.sourceUrl
-        ? [{ '@type': 'CreativeWork', name: newsItem.sourceName ?? newsItem.title, url: newsItem.sourceUrl }]
+      citations: safeSourceUrl
+        ? [{ '@type': 'CreativeWork', name: newsItem.sourceName ?? newsItem.title, url: safeSourceUrl }]
         : undefined,
     }),
     breadcrumbList([
@@ -113,7 +116,13 @@ export default async function NewsItemPage({
           
           {newsItem.sourceName && (
             <div className="text-muted-foreground italic">
-              Original source: <a href={newsItem.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors">{newsItem.sourceName}</a>
+              Original source:{' '}
+              <SafeLink
+                href={safeSourceUrl}
+                className="text-emerald-400 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-300 hover:decoration-emerald-300 transition-colors"
+              >
+                {newsItem.sourceName}
+              </SafeLink>
             </div>
           )}
         </header>

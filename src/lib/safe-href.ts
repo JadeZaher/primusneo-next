@@ -45,3 +45,26 @@ export function safePortableHref(value: unknown): string | undefined {
 
   return parsed.href;
 }
+
+export type ResolvedSafeLink = {
+  kind: 'relative' | 'mailto' | 'external';
+  href: string;
+};
+
+/**
+ * Classifies sanitized links so UI callers can dispatch Next <Link>, plain mailto:,
+ * or noopener external anchors without duplicating URL scheme inspection.
+ */
+export function resolveSafeLink(value: unknown): ResolvedSafeLink | null {
+  const href = safePortableHref(value);
+  if (!href) {
+    return null;
+  }
+  if (href.startsWith('/')) {
+    return { kind: 'relative', href };
+  }
+  if (href.startsWith('mailto:')) {
+    return { kind: 'mailto', href };
+  }
+  return { kind: 'external', href };
+}

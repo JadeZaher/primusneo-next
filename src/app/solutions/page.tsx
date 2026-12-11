@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
 import { SectionHeader, GradientButton, DreadShape, ChallengeCard } from '../_components/marketing';
 
@@ -149,7 +150,7 @@ export default function SolutionsPage() {
           <p className="mt-8 max-w-3xl text-xl leading-relaxed text-mist">
             These are coordination problems with published price tags. Pick the one that matches the room you are actually in. Tie Town [TX] is the room we can walk through.
           </p>
-          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-start">
             <GradientButton href="#challenges">View the Challenges</GradientButton>
             <GradientButton href="/contact" variant="secondary">Partner With Us</GradientButton>
           </div>
@@ -196,8 +197,8 @@ export default function SolutionsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
             {solutions.map((solution) => (
-              <a 
-                key={solution.id} 
+              <Link
+                key={solution.id}
                 href={solution.href}
                 className="group relative overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-emerald-500/30 hover:-translate-y-1"
               >
@@ -232,7 +233,7 @@ export default function SolutionsPage() {
 
                 {/* Decorative Background Element */}
                 <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-emerald-500/5 rounded-full blur-[64px] group-hover:bg-emerald-500/10 transition-colors duration-700" />
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -248,17 +249,17 @@ export default function SolutionsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-              <h4 className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">First live site</h4>
+              <div className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">First live site</div>
               <h3 className="text-2xl font-bold mb-4">Tie Town [TX]</h3>
               <p className="text-gray-400 leading-relaxed">A media and creator house in McDade, Texas: the first live site and the reference architecture for every layer.</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-              <h4 className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">Live Research Module</h4>
-              <h3 className="text-2xl font-bold mb-4"><a href="/elevate-impact" className="hover:text-emerald-300 transition-colors">Elevate Impact</a></h3>
+              <div className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">Live Research Module</div>
+              <h3 className="text-2xl font-bold mb-4"><Link href="/elevate-impact" className="hover:text-emerald-300 transition-colors">Elevate Impact</Link></h3>
               <p className="text-gray-400 leading-relaxed">In production with the sickle cell community, turning research questions into finished, expert-checked study designs.</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-              <h4 className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">Infrastructure · Starting</h4>
+              <div className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">Infrastructure · Starting</div>
               <h3 className="text-2xl font-bold mb-4"><a href="https://opqpwr.com/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition-colors">OPQPWR</a></h3>
               <p className="text-gray-400 leading-relaxed">Field-deployable power and compute racks: the path to running the stack on owned, bare-metal hardware where the cloud is thin.</p>
             </div>
