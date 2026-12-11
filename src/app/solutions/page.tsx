@@ -1,6 +1,6 @@
 import React from 'react';
 import { pageMeta } from '@/lib/seo';
-import { SectionHeader, GradientButton, InsightCard, MetricCard, DreadShape, ChallengeCard } from '../_components/marketing';
+import { SectionHeader, GradientButton, DreadShape, ChallengeCard } from '../_components/marketing';
 
 const solutionTitle = 'Solutions — Federated Operational Infrastructure';
 const solutionDescription = 'Proof over promises. PrimusNeo is the coordination layer for real-world operational ecosystems, resolving structural fragmentation across ten critical sectors.';
