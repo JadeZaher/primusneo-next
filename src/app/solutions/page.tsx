@@ -255,12 +255,12 @@ export default function SolutionsPage() {
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
               <div className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">Live Research Module</div>
-              <h3 className="text-2xl font-bold mb-4"><Link href="/elevate-impact" className="hover:text-emerald-300 transition-colors">Elevate Impact</Link></h3>
+              <h3 className="text-2xl font-bold mb-4"><Link href="/elevate-impact" className="underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-300 hover:decoration-emerald-300 transition-colors">Elevate Impact</Link></h3>
               <p className="text-gray-400 leading-relaxed">In production with the sickle cell community, turning research questions into finished, expert-checked study designs.</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
               <div className="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs">Infrastructure · Starting</div>
-              <h3 className="text-2xl font-bold mb-4"><a href="https://opqpwr.com/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition-colors">OPQPWR</a></h3>
+              <h3 className="text-2xl font-bold mb-4"><a href="https://opqpwr.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-baseline gap-1.5 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-300 hover:decoration-emerald-300 transition-colors">OPQPWR<span aria-hidden="true" className="text-sm text-emerald-400/80">↗</span></a></h3>
               <p className="text-gray-400 leading-relaxed">Field-deployable power and compute racks: the path to running the stack on owned, bare-metal hardware where the cloud is thin.</p>
             </div>
           </div>

@@ -177,7 +177,7 @@ export default function IndustriesPage() {
           <p className="mt-8 max-w-3xl text-xl leading-relaxed text-mist">
             The figures on these pages are other people’s, with the links left on. We did not invent a market. Operators already buy the pieces. The missing part is the line between them.
           </p>
-          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-start">
             <GradientButton href="#sectors">Explore the Sectors</GradientButton>
             <GradientButton href="/contact" variant="secondary">Brief Your Team</GradientButton>
           </div>
@@ -225,7 +225,7 @@ export default function IndustriesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
             {industries.map((industry) => (
-              <a
+              <Link
                 key={industry.id}
                 href={industry.href}
                 className="group relative overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-emerald-500/30 hover:-translate-y-1"
@@ -262,7 +262,7 @@ export default function IndustriesPage() {
                 </div>
 
                 <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-emerald-500/5 rounded-full blur-[64px] group-hover:bg-emerald-500/10 transition-colors duration-700" />
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function IndustriesPage() {
               { tag: 'AZOA', title: 'Federation Rails', desc: 'Identity, consent, and value settlement across chain and fiat.', href: '/azoa' },
               { tag: 'Fractal', title: 'Engine', desc: 'Analytics, simulation, ESG and financial signals.', href: '/fractal-engine' },
             ].map((layer) => (
-              <a
+              <Link
                 key={layer.tag}
                 href={layer.href}
                 className="group rounded-2xl border border-white/10 bg-black/40 p-6 transition hover:-translate-y-1 hover:border-emerald-400/30 hover:bg-white/[0.04]"
@@ -289,7 +289,7 @@ export default function IndustriesPage() {
                 <div className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-emerald-300/80">{layer.tag}</div>
                 <div className="mb-2 text-xl font-bold text-white">{layer.title}</div>
                 <p className="text-sm text-gray-400 leading-relaxed">{layer.desc}</p>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
