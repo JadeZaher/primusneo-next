@@ -43,6 +43,7 @@ if (statements.length === 0) {
 // A dead database must not hold the container open. `npm start` runs Next after
 // this script, and a dropped socket otherwise reconnects without rejecting.
 const MIGRATION_DEADLINE_MS = 10_000;
+const CLOSE_DEADLINE_MS = 2_500;
 
 let sql;
 let timer;
@@ -83,12 +84,31 @@ try {
 } finally {
   clearTimeout(timer);
   if (sql) {
+    let closeTimer;
+    const closing = sql.end({ timeout: 2 });
+    void closing.catch(() => undefined);
     try {
-      await sql.end({ timeout: 2 });
+      await Promise.race([
+        closing,
+        new Promise((_, reject) => {
+          closeTimer = setTimeout(() => {
+            reject(new Error("close timed out"));
+          }, CLOSE_DEADLINE_MS);
+        }),
+      ]);
     } catch {
       console.error(
         "site_submissions migration could not close the connection",
       );
+    } finally {
+      clearTimeout(closeTimer);
     }
   }
 }
+
+// A wedged postgres.js reconnect handle can keep Node alive even after
+// sql.end() resolves; flush streams and exit 0 so `next start` runs.
+await new Promise((resolve) =>
+  process.stdout.write("", () => process.stderr.write("", resolve)),
+);
+process.exit(0);
