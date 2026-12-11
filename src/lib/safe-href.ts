@@ -36,7 +36,7 @@ export function safePortableHref(value: unknown): string | undefined {
   if (parsed.username || parsed.password) {
     return undefined;
   }
-  if (parsed.protocol === 'mailto:' && !parsed.pathname.trim()) {
+  if (parsed.protocol === 'mailto:' && (parsed.host || !parsed.pathname.trim())) {
     return undefined;
   }
   if (parsed.href.length > MAX_HREF_LENGTH) {

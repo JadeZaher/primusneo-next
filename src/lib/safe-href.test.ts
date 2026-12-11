@@ -39,6 +39,7 @@ void test('safePortableHref rejects dangerous schemes, protocol-relative URLs, c
   assert.equal(safePortableHref('https://user:pass@primusneo.com/'), undefined);
   assert.equal(safePortableHref('https://primusneo.com/\nLocation:evil'), undefined);
   assert.equal(safePortableHref('mailto:'), undefined);
+  assert.equal(safePortableHref('mailto://evil.example/x'), undefined);
   assert.equal(safePortableHref(`https://primusneo.com/${'a'.repeat(2040)}`), undefined);
   assert.equal(safePortableHref(null), undefined);
   assert.equal(safePortableHref('   '), undefined);
